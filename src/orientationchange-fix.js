@@ -9,7 +9,8 @@
 
         var eventType = 'orientationchange';
         // 是否支持orientationchange事件
-        var isOrientation = ('orientation' in window && 'onorientationchange' in window);
+        // 修复 1+ / HeyTap 浏览器显示支持 orientationchange 但实际不触发的问题
+        var isOrientation = /HeyTapBrowser|OnePlus/i.test(win.navigator.userAgent) ? false : ('orientation' in window && 'onorientationchange' in window);
         meta.isOrientation = isOrientation;
 
         // font-family
